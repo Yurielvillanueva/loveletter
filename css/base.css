@@ -60,3 +60,11 @@ body {
   pointer-events: all;
   transform: scale(1);
 }
+
+@media (min-width: 700px) {
+  .phone {
+    width: min(680px, calc(100vw - 48px));
+    height: min(720px, calc(100vh - 32px));
+    border-radius: 24px;
+  }
+}

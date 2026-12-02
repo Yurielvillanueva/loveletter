@@ -21,7 +21,17 @@
   width: 285px;
   height: 205px;
   position: relative;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
   animation: envFloat 2.4s ease-in-out infinite alternate;
+}
+
+.envelope-unlock:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.82);
+  outline-offset: 8px;
+  border-radius: 12px;
 }
 
 @keyframes envFloat {

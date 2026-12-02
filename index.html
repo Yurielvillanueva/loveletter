@@ -39,9 +39,18 @@
       <div class="heart-lock">
         <div class="heart-shackle"></div>
         <div class="heart-body">
-          <div class="heart-inner">
-            <div class="lock-dot"></div>
-          </div>
+          <svg class="heart-art" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <clipPath id="heart-clip">
+                <path d="M150 286C110 245 30 180 30 105 30 56 66 27 104 38c23 7 36 25 46 46 10-21 23-39 46-46 38-11 74 18 74 67 0 75-80 140-120 181z" />
+              </clipPath>
+            </defs>
+            <path class="heart-shape" d="M150 286C110 245 30 180 30 105 30 56 66 27 104 38c23 7 36 25 46 46 10-21 23-39 46-46 38-11 74 18 74 67 0 75-80 140-120 181z" />
+            <path class="heart-shine" d="M48 119c-2-29 19-60 39-66 16-5 15 7 3 22-12 15-12 27-16 46-4 18-24 23-26-2z" />
+            <path class="heart-glow" d="M150 256c-38-36-100-87-100-148 0-38 26-60 52-53 24 7 37 32 48 56 11-24 24-49 48-56 26-7 52 15 52 53 0 61-62 112-100 148z" />
+            <path class="heart-keyhole" d="M150 149a15 15 0 1 0 0 30l-11 38h22l-11-38a15 15 0 0 0 0-30z" />
+            <path class="heart-sparkle" d="M222 96c4 20 8 25 27 30-19 4-23 9-27 29-4-20-9-25-28-29 19-5 24-10 28-30zm-48 83c3 14 6 18 20 21-14 3-17 7-20 21-3-14-6-18-20-21 14-3 17-7 20-21zM91 215c2 9 4 11 13 13-9 2-11 4-13 13-2-9-4-11-13-13 9-2 11-4 13-13z" />
+          </svg>
         </div>
         <div class="pin-digits">
           <input id="pin-input" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Type 4-digit PIN" aria-label="PIN input">
@@ -55,7 +64,7 @@
     <!-- SCREEN 3: UNLOCKED -->
     <div class="screen hidden" id="s-unlock">
       <div class="unlock-label">UNLOCKED</div>
-      <div class="envelope-unlock">
+      <button class="envelope-unlock" id="open-letter-btn" type="button" aria-label="Open letter">
         <div class="env-body">
           <div class="env-flap-top"></div>
           <div class="env-flap-left"></div>
@@ -68,7 +77,7 @@
           </div>
           <div class="env-stamp"></div>
         </div>
-      </div>
+      </button>
     </div>
 
     <!-- SCREEN 4: LETTER -->
@@ -79,15 +88,18 @@
         <div class="kite">🪁</div>
         <div class="flower">🌸</div>
       </div>
+      <audio class="background-audio" id="background-audio" controls autoplay loop preload="auto" aria-label="Background music">
+        <source src="assets/background-music.mp3" type="audio/mpeg">
+      </audio>
       <div class="letter-paper">
         <div class="paper-lines"></div>
         <div class="letter-date" id="l-date"></div>
-        <div class="letter-dear">Dear My CUBBYY,</div>
+        <div class="letter-dear">Dear My love,</div>
         <div class="letter-underline"></div>
         <div class="letter-text" id="l-text"></div>
         <div class="letter-sign">
           <div class="letter-sign-line">With love,</div>
-          <div class="letter-sign-name">Jo 😘💝</div>
+          <div class="letter-sign-name">Joy 😘💝</div>
         </div>
       </div>
       <button class="gift-open-btn" id="gift-open-btn" type="button">Open Gift</button>
@@ -95,6 +107,8 @@
         <div class="gift-card">
           <div class="gift-title">Your Wish List</div>
           <div class="gift-subtitle">Write up to 5 wishes, then send it.</div>
+          <label class="gift-field-label" for="sender-name">Sender name</label>
+          <input class="wish-input sender-name-input" id="sender-name" type="text" maxlength="80" autocomplete="name" placeholder="Your name" required>
           <div class="wish-list" id="wish-list">
             <input class="wish-input" type="text" maxlength="120" placeholder="Wish #1">
             <input class="wish-input" type="text" maxlength="120" placeholder="Wish #2">
@@ -102,8 +116,10 @@
           </div>
           <div class="gift-actions">
             <button class="gift-btn ghost" id="gift-add-btn" type="button">Add Wish</button>
-            <button class="gift-btn" id="gift-send-btn" type="button">Send To Gmail</button>
+            <button class="gift-btn" id="gift-send-btn" type="button">Send To Creator</button>
           </div>
+          <p class="gift-status" id="gift-status" role="status" aria-live="polite"></p>
+          <a class="gift-email-fallback hidden" id="gift-email-fallback">Open email draft</a>
           <button class="gift-close-btn" id="gift-close-btn" type="button">Close</button>
         </div>
       </div>
@@ -115,6 +131,7 @@
         <div class="close-heart">&#x1F49D;</div>
         <div class="close-title" id="close-title">Thank You, Love</div>
         <div class="close-text" id="close-text">Your wishes were packed with love. See you soon.</div>
+        <ol class="sent-wishes" id="sent-wishes"></ol>
       </div>
     </div>
 
@@ -124,6 +141,7 @@
   <script src="js/screen.js"></script>
   <script src="js/pin.js"></script>
   <script src="js/letter.js"></script>
+  <script src="js/music.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

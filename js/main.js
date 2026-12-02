@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Init PIN controls
   Pin.init();
   Letter.initGiftFlow();
+  Music.init();
 
   // Auto-advance from loading → PIN after delay
   setTimeout(() => Screen.show('s-pin'), CONFIG.loadingDuration);

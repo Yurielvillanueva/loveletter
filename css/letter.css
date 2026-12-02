@@ -65,6 +65,15 @@
   animation: flowerSway 3s ease-in-out infinite alternate;
 }
 
+.background-audio {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  z-index: 4;
+  width: min(250px, calc(100% - 20px));
+  height: 42px;
+}
+
 @keyframes flowerSway {
   from { transform: rotate(-6deg); }
   to   { transform: rotate(6deg); }
@@ -197,6 +206,8 @@
 
 .gift-card {
   width: 86%;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
   background: #fff7fb;
   border-radius: 16px;
   padding: 18px 16px 14px;
@@ -213,6 +224,19 @@
 .gift-subtitle {
   font-size: 0.75rem;
   color: #7d4a61;
+  margin-bottom: 10px;
+}
+
+.gift-field-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #62364e;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sender-name-input {
+  width: 100%;
   margin-bottom: 10px;
 }
 
@@ -251,6 +275,27 @@
 .gift-btn.ghost {
   background: #f0d9e7;
   color: #62364e;
+}
+
+.gift-status {
+  min-height: 1.1em;
+  margin-top: 9px;
+  color: #62364e;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.gift-email-fallback {
+  display: block;
+  margin-top: 5px;
+  color: #9c315f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.gift-email-fallback.hidden {
+  display: none;
 }
 
 .gift-close-btn {
@@ -293,4 +338,29 @@
 .close-text {
   font-size: 0.82rem;
   color: #6d4560;
+}
+
+.sent-wishes {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  color: #5a2a3a;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+@media (min-width: 700px) {
+  #s-letter {
+    overflow-y: auto;
+  }
+
+  .letter-paper {
+    width: min(520px, calc(100% - 48px));
+    max-height: calc(100% - 166px);
+    margin: 58px auto 8px;
+  }
+
+  .gift-open-btn {
+    margin-bottom: 12px;
+  }
 }

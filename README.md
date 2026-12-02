@@ -36,7 +36,20 @@ Open **`js/config.js`** and edit:
 | `typewriterSpeed` | Speed of text appearing (ms/char)   |
 | `loadingDuration` | How long loading screen shows (ms)  |
 
-## 🚀 How to Run
+## Wish Email
+
+Wish submissions are sent directly to `yuriel.villanueva@gmail.com` through FormSubmit. On the first submission, activate the recipient by opening and confirming the activation email sent to that Gmail address.
+
+## Publish on GitHub Pages
+
+1. Push this project folder to a GitHub repository.
+2. Open **Settings > Pages**.
+3. Set the source to the repository's `main` branch and `/root` folder.
+4. Open the published GitHub Pages URL.
+
+No Netlify configuration or server function is required.
+
+## How to Run
 
 ### Option A — Just open it
 Double-click `index.html` — it works in any browser, no server needed.
